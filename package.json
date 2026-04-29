@@ -1,0 +1,13 @@
+{
+  "name": "splunk-mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Model Context Protocol server for Splunk search and metadata operations.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
