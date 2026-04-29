@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/husky-openclaw/splunk-mcp-server/config.schema.json",
+  "title": "Splunk MCP Server Configuration",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "SPLUNK_URL": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "description": "Full Splunk base URL. HTTPS is required."
+    },
+    "SPLUNK_AUTH_MODE": {
+      "type": "string",
+      "enum": ["token", "basic"],
+      "description": "Authentication strategy for the server."
+    },
+    "SPLUNK_TOKEN": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Bearer token or Splunk session token used with token auth."
+    },
+    "SPLUNK_USERNAME": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Username used with basic auth."
+    },
+    "SPLUNK_PASSWORD": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Password used with basic auth."
+    },
+    "SPLUNK_APP": {
+      "type": "string",
+      "minLength": 1,
+      "default": "search"
+    },
+    "SPLUNK_OWNER": {
+      "type": "string",
+      "minLength": 1,
+      "default": "nobody"
+    },
+    "SPLUNK_TIMEOUT_MS": {
+      "type": "string",
+      "pattern": "^[0-9]+$",
+      "description": "HTTP timeout in milliseconds."
+    },
+    "SPLUNK_VERIFY_TLS": {
+      "type": "string",
+      "enum": ["true", "false"],
+      "description": "Disable only for trusted local development environments."
+    },
+    "SPLUNK_CA_CERT_PATH": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Path to a custom CA bundle for private PKI deployments."
+    },
+    "NODE_ENV": {
+      "type": "string",
+      "enum": ["development", "test", "production"]
+    }
+  },
+  "required": ["SPLUNK_URL", "SPLUNK_AUTH_MODE"],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "SPLUNK_AUTH_MODE": { "const": "token" }
+        },
+        "required": ["SPLUNK_AUTH_MODE"]
+      },
+      "then": {
+        "required": ["SPLUNK_TOKEN"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "SPLUNK_AUTH_MODE": { "const": "basic" }
+        },
+        "required": ["SPLUNK_AUTH_MODE"]
+      },
+      "then": {
+        "required": ["SPLUNK_USERNAME", "SPLUNK_PASSWORD"]
+      }
+    }
+  ]
+}

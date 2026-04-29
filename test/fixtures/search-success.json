@@ -1,0 +1,6 @@
+{
+  "results": [
+    { "host": "web-1", "source": "app.log", "status": "error" },
+    { "host": "web-2", "source": "app.log", "status": "warn" }
+  ]
+}
