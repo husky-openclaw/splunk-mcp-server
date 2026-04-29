@@ -1,0 +1,23 @@
+{
+  "paging": {
+    "total": 2,
+    "perPage": 30,
+    "offset": 0
+  },
+  "entry": [
+    {
+      "name": "main",
+      "content": {
+        "totalEventCount": 420,
+        "maxTotalDataSizeMB": 512000
+      }
+    },
+    {
+      "name": "security",
+      "content": {
+        "totalEventCount": 12,
+        "maxTotalDataSizeMB": 20480
+      }
+    }
+  ]
+}

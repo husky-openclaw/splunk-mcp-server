@@ -1,0 +1,23 @@
+{
+  "preview": false,
+  "offset": 0,
+  "lastrow": true,
+  "result": {
+    "host": "splunk-search-01",
+    "source": "scheduler.log",
+    "status": "success"
+  },
+  "results": [
+    {
+      "host": "splunk-search-01",
+      "source": "scheduler.log",
+      "status": "success"
+    },
+    {
+      "host": "splunk-search-02",
+      "source": "metrics.log",
+      "status": "warning"
+    }
+  ],
+  "fields": ["host", "source", "status"]
+}
